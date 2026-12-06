@@ -78,16 +78,16 @@ A living document of my tool stack.
 **[OpenBot](https://openbot.run/)**
 
 - Persistent local agents with dedicated roles and workspaces
-- Task routing and handoffs between agents, dispatching coding tasks to Orca via the `orca` CLI
+- Task routing and handoffs between agents, delegating coding work to T3 Code via MCP
 
-**[Orca](https://orca.dev/)**
+**[T3 Code](https://t3.codes/)**
 
-- Primary desktop workspace for daily coding tasks, isolated git worktrees, and reviewing diffs
-- Runs Codex, Antigravity, and Pi in one workspace, driven via the `orca` CLI from OpenBot
+- Primary desktop interface for daily coding tasks and reviewing diffs
+- Connects Codex, Antigravity, and Pi in one workspace, with MCP access from OpenBot
 
 **[Codex](https://openai.com/codex/)**
 
-- Coding agent used through OpenBot, Orca, and the CLI
+- Coding agent used through OpenBot, T3 Code, and the CLI
 - Refactoring, code review, and documentation
 - [Remote](https://learn.chatgpt.com/docs/remote) through the ChatGPT mobile app to my connected Mac
 - No Tailscale needed for Codex Remote; the Mac must stay awake and online
@@ -95,12 +95,12 @@ A living document of my tool stack.
 
 **[Antigravity](https://antigravity.google/)**
 
-- Gemini-backed agent runtime enabled in OpenBot and Orca
+- Gemini-backed agent runtime enabled in OpenBot and T3 Code
 - Local `agy` CLI installed alongside it
 
 **[Pi](https://pi.dev/)**
 
-- My CLI entry point for non-GPT models, also connected to Orca
+- My CLI entry point for non-GPT models, also connected to T3 Code
 - Transparent internals and customizable plugins
 - I build plugins and contribute to the community
 - gotgenes' subagent plugin for delegated tasks
@@ -137,10 +137,10 @@ flowchart TB
     terminal --> cli["Codex CLI"]
     openbot["OpenBot agents"] --> cli
     openbot --> agy["Antigravity"]
-    openbot -->|"orca CLI"| orca["Orca"]
-    orca --> cli
-    orca --> agy
-    orca --> pi
+    openbot -->|"MCP"| t3["T3 Code"]
+    t3 --> cli
+    t3 --> agy
+    t3 --> pi
     codex --> openai["ChatGPT / OpenAI"]
     cli --> openai
     agy --> gemini["Google / Gemini"]

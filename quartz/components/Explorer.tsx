@@ -13,6 +13,7 @@ type OrderEntries = "sort" | "filter" | "map"
 
 export interface Options {
   title?: string
+  externalLinks: Record<string, string>
   folderDefaultState: "collapsed" | "open"
   folderClickBehavior: "collapse" | "link"
   useSavedState: boolean
@@ -23,6 +24,7 @@ export interface Options {
 }
 
 const defaultOptions: Options = {
+  externalLinks: {},
   folderDefaultState: "collapsed",
   folderClickBehavior: "link",
   useSavedState: true,
@@ -120,7 +122,15 @@ export default ((userOpts?: Partial<Options>) => {
           </svg>
         </button>
         <div id={id} class="explorer-content" aria-expanded={false} role="group">
-          <OverflowList class="explorer-ul" />
+          <OverflowList class="explorer-ul">
+            {Object.entries(opts.externalLinks).map(([label, href]) => (
+              <li>
+                <a href={href} data-router-ignore>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </OverflowList>
         </div>
         <template id="template-file">
           <li>

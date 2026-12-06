@@ -27,6 +27,7 @@ I'm currently a PhD student at [School of Computer Science, Peking University](h
 </div>
 
 For the tools I use for development and research, see my [tool stack](tool-stack.md).
+For a quick break, play <a href="https://allenyolk.github.io/brickfall/" data-router-ignore>Brickfall</a>, a browser-based brick breaker.
 
 ## Publications
 

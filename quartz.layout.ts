@@ -1,6 +1,8 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
+const gameLinks = { "🎮 Brickfall": "https://allenyolk.github.io/brickfall/" }
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -40,6 +42,7 @@ export const defaultContentPageLayout: PageLayout = {
     }),
     Component.Explorer({
       title: "All Pages",
+      externalLinks: gameLinks,
       mapFn: (node) => {
         if (node.isFolder) {
           node.displayName = "📁 " + node.displayName
@@ -75,6 +78,7 @@ export const defaultListPageLayout: PageLayout = {
     }),
     Component.Explorer({
       title: "All Pages",
+      externalLinks: gameLinks,
       mapFn: (node) => {
         if (node.isFolder) {
           node.displayName = "📁 " + node.displayName
